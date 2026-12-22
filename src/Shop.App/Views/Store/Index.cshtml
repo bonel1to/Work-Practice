@@ -1,0 +1,34 @@
+@model List<Shop.App.Services.ProductDto>
+@{ ViewData["Title"] = "Каталог"; }
+<div class="page-header"><h1>Каталог</h1><span id="count">@Model.Count поз.</span></div>
+@if (Model.Count == 0)
+{
+    <section>Каталог пока пуст. <a href="/import">Загрузите Excel с товарами</a>.</section>
+}
+else
+{
+    <div class="tools">
+        <input type="search" id="search" placeholder="Название или артикул" aria-label="Поиск товара">
+        <select id="category" aria-label="Категория">
+            <option value="">Все категории</option>
+            @foreach (var category in Model.Select(x => x.Category).Distinct())
+            { <option>@category</option> }
+        </select>
+    </div>
+    <div class="grid">
+    @foreach (var p in Model)
+    {
+        var price = p.Price * (1 - p.DiscountPercent / 100m);
+        <article data-category="@p.Category" data-query="@p.Name @p.Sku">
+            <small>@p.Category · @p.Sku</small>
+            <h2>@p.Name</h2>
+            <p><strong>@price.ToString("0.00") ₽</strong>
+            @if (p.DiscountPercent > 0)
+            { <del>@p.Price.ToString("0.00") ₽</del> <b>−@p.DiscountPercent%</b> }
+            </p>
+            <small>В наличии @p.Stock шт. · @p.Weight г</small>
+        </article>
+    }
+    </div>
+    <script src="/catalog.js"></script>
+}
