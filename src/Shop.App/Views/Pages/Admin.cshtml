@@ -1,0 +1,23 @@
+@{ ViewData["Title"] = "Управление"; }
+<h1>Управление магазином</h1>
+<div class="tools"><a href="#orders">Заказы</a><a href="#prices">Цены</a><a href="#access">IP-доступ</a><a href="#journal">Журнал</a></div>
+<h2>Оплаченные заказы · <strong id="revenue"></strong></h2>
+<div class="scroll" id="orders"></div>
+<h2 id="prices">Изменение цены</h2>
+<form id="priceForm">
+<select id="product" aria-label="Товар" required></select>
+<input id="price" type="number" step=".01" min=".01" max="49999.99" placeholder="Цена, ₽" required>
+<button>Сохранить цену</button></form>
+<h2>Доступ по IP</h2>
+<p>Повторное сохранение адреса обновит роль и отсчёт срока.</p>
+<form id="rule">
+<input name="ip" placeholder="IPv4 телефона" required>
+<input name="device" placeholder="Устройство" required maxlength="80">
+<select name="role" aria-label="Роль"><option>Клиент</option><option>Запрещён</option></select>
+<label>Часы <input name="hours" type="number" min="1" max="8760" value="24" required></label>
+<button>Сохранить IP</button></form>
+<div class="scroll" id="access"></div>
+<h2>Активность за сутки</h2><div class="scroll" id="visits"></div>
+<h2 id="journal">Журнал запросов</h2>
+<form id="filter"><input name="ip" placeholder="Все IP"><input name="status" type="number" placeholder="Код ответа, например 403"><button>Показать</button></form>
+<div class="scroll" id="audit"></div>
