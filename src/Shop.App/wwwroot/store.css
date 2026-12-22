@@ -103,3 +103,17 @@ th,td {padding:14px;border-bottom:1px solid var(--color-border)}
 th {color:#40566c;background:#eef3f6}
 #errors td:last-child {color:#a63617}
 @media(max-width:550px){main,.topbar{padding:14px}nav{gap:10px;font-size:.88rem}.logo{font-size:1.1rem}th,td{padding:9px}}
+<<<<<<< HEAD
+=======
+
+.topbar,nav {flex-wrap:wrap}
+nav {display:flex}
+.buy {display:block;width:100%;margin-top:16px;padding:10px}
+td button {margin:3px;padding:6px 12px}
+td {overflow-wrap:anywhere;min-width:80px}
+#product {max-width:100%}
+#notice {position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#103848;color:white;padding:14px 22px;border-radius:12px;z-index:110;width:max-content;max-width:92vw}
+#notice.bad {background:#912d22}
+h2[id],.scroll {scroll-margin-top:140px}
+@media(max-width:650px){header{position:static}nav{gap:12px}.scroll table{min-width:590px}}
+>>>>>>> origin/main

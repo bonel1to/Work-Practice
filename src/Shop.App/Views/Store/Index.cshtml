@@ -3,7 +3,11 @@
 <div class="page-header"><h1>Каталог</h1><span id="count">@Model.Count поз.</span></div>
 @if (Model.Count == 0)
 {
+<<<<<<< HEAD
     <section>Каталог пока пуст. <a href="/import">Загрузите Excel с товарами</a>.</section>
+=======
+    <section>Каталог пока пуст. Обратитесь к администратору.</section>
+>>>>>>> origin/main
 }
 else
 {
@@ -27,6 +31,10 @@ else
             { <del>@p.Price.ToString("0.00") ₽</del> <b>−@p.DiscountPercent%</b> }
             </p>
             <small>В наличии @p.Stock шт. · @p.Weight г</small>
+<<<<<<< HEAD
+=======
+        <button class="buy" data-sku="@p.Sku" disabled="@(p.Stock < 1)">В корзину</button>
+>>>>>>> origin/main
         </article>
     }
     </div>
