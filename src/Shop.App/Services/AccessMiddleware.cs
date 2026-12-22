@@ -5,11 +5,7 @@ using Shop.App.Models;
 
 namespace Shop.App.Services;
 
-<<<<<<< HEAD
 public class AccessMiddleware(RequestDelegate next, IConfiguration config)
-=======
-public class AccessMiddleware(RequestDelegate next)
->>>>>>> origin/main
 {
     public static string Role(IPAddress? remote, IpAccessRecord? record, DateTime now)
     {
@@ -21,7 +17,6 @@ public class AccessMiddleware(RequestDelegate next)
         return record.Role is "Клиент" or "Администратор" ? record.Role : "Запрещён";
     }
 
-<<<<<<< HEAD
     public static (IPAddress? Address, bool Denied) Resolve(IPAddress? peer, string? proxy,
         string forwarded, string channel)
     {
@@ -44,14 +39,6 @@ public class AccessMiddleware(RequestDelegate next)
         if (remote?.IsIPv4MappedToIPv6 == true) remote = remote.MapToIPv4();
         var ip = remote?.ToString() ?? "unknown";
         var role = denied ? "Запрещён" : Role(remote, await db.IpAccessRecords.FindAsync(ip), DateTime.UtcNow);
-=======
-    public async Task InvokeAsync(HttpContext ctx, AppDbContext db)
-    {
-        var remote = ctx.Connection.RemoteIpAddress;
-        if (remote?.IsIPv4MappedToIPv6 == true) remote = remote.MapToIPv4();
-        var ip = remote?.ToString() ?? "unknown";
-        var role = Role(remote, await db.IpAccessRecords.FindAsync(ip), DateTime.UtcNow);
->>>>>>> origin/main
         var path = ctx.Request.Path;
         var admin = role == "Администратор";
         var onlyAdmin = path.StartsWithSegments("/api/admin") || path.StartsWithSegments("/admin")

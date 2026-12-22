@@ -1,0 +1,27 @@
+name: Shop 14
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build src/Shop.Tests -c Release
+      - run: dotnet test src/Shop.Tests -c Release --no-build
+      - name: Configure disposable database
+        run: echo "SHOP_DB_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build
+      - run: docker compose exec -T nginx nginx -t
+      - name: Check import, IP access, audit and concurrent orders
+        shell: pwsh
+        run: ./tests/Integration.ps1
+      - if: failure()
+        run: docker compose logs --tail 80
+      - if: always()
+        run: docker compose down --volumes
