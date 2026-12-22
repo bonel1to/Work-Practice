@@ -5,7 +5,7 @@ using Shop.App.Models;
 
 namespace Shop.App.Services;
 
-public class AccessMiddleware(RequestDelegate next)
+public class AccessMiddleware(RequestDelegate next, IConfiguration config)
 {
     public static string Role(IPAddress? remote, IpAccessRecord? record, DateTime now)
     {
@@ -17,12 +17,28 @@ public class AccessMiddleware(RequestDelegate next)
         return record.Role is "Клиент" or "Администратор" ? record.Role : "Запрещён";
     }
 
+    public static (IPAddress? Address, bool Denied) Resolve(IPAddress? peer, string? proxy,
+        string forwarded, string channel)
+    {
+        if (peer?.IsIPv4MappedToIPv6 == true) peer = peer.MapToIPv4();
+        if (string.IsNullOrEmpty(proxy)) return (peer, false);
+        if (peer == null || peer.ToString() != proxy || !IPAddress.TryParse(forwarded, out var address))
+            return (peer, true);
+        if (address.IsIPv4MappedToIPv6) address = address.MapToIPv4();
+        return channel switch {
+            "local" when address.Equals(IPAddress.Loopback) => (address, false),
+            "client" when !IPAddress.IsLoopback(address) => (address, false),
+            _ => (address, true)
+        };
+    }
+
     public async Task InvokeAsync(HttpContext ctx, AppDbContext db)
     {
-        var remote = ctx.Connection.RemoteIpAddress;
+        var (remote, denied) = Resolve(ctx.Connection.RemoteIpAddress, config["TrustedProxy"],
+            ctx.Request.Headers["X-Forwarded-For"].ToString(), ctx.Request.Headers["X-Shop-Channel"].ToString());
         if (remote?.IsIPv4MappedToIPv6 == true) remote = remote.MapToIPv4();
         var ip = remote?.ToString() ?? "unknown";
-        var role = Role(remote, await db.IpAccessRecords.FindAsync(ip), DateTime.UtcNow);
+        var role = denied ? "Запрещён" : Role(remote, await db.IpAccessRecords.FindAsync(ip), DateTime.UtcNow);
         var path = ctx.Request.Path;
         var admin = role == "Администратор";
         var onlyAdmin = path.StartsWithSegments("/api/admin") || path.StartsWithSegments("/admin")

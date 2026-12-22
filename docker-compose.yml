@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: shop14
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: "${SHOP_DB_PASSWORD:?Set SHOP_DB_PASSWORD}"
+    volumes:
+      - shopdata:/var/lib/postgresql/data
+    networks: [storage]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop -d shop14 -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  app:
+    build: ./src/Shop.App
+    restart: on-failure
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=db;Database=shop14;Username=shop;Password=${SHOP_DB_PASSWORD:?Set SHOP_DB_PASSWORD}"
+      TrustedProxy: 172.29.114.10
+    networks: [frontend, storage]
+  nginx:
+    image: nginx:1.28-alpine
+    depends_on: [app]
+    ports:
+      - "127.0.0.1:5140:8081"
+      - "5141:8080"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      frontend:
+        ipv4_address: 172.29.114.10
+networks:
+  frontend:
+    ipam:
+      config:
+        - subnet: 172.29.114.0/24
+  storage:
+    internal: true
+volumes:
+  shopdata:
