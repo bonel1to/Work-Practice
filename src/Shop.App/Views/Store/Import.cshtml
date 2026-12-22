@@ -1,0 +1,22 @@
+@{ ViewData["Title"] = "Импорт"; }
+<h1>Импорт Excel</h1>
+<p>Выберите книгу с листами «Каталог», «Скидки» и «IP-доступ».</p>
+<form id="upload" enctype="multipart/form-data" method="post" action="/api/admin/import">
+    <input type="file" name="file" accept=".xlsx" required aria-label="Книга Excel">
+    <button>Загрузить и проверить</button>
+</form>
+<p id="message" role="status"></p>
+<div id="report" hidden>
+    <h2>Итоги по листам</h2>
+    <div class="scroll"><table>
+        <thead><tr><th>Лист</th><th>Всего</th><th>Принято</th><th>Отклонено</th></tr></thead>
+        <tbody id="results"></tbody>
+    </table></div>
+    <h2>Ошибки по строкам</h2>
+    <div class="scroll"><table>
+        <thead><tr><th>Лист</th><th>Строка</th><th>Поле</th><th>Значение</th><th>Причина</th></tr></thead>
+        <tbody id="errors"></tbody>
+    </table></div>
+    <a href="/">Перейти в каталог →</a>
+</div>
+<script src="/upload.js"></script>
