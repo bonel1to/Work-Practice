@@ -312,9 +312,9 @@ public class ImportService : IImportService
             int? ttlRaw = null;
             if (row.Cell(5).GetString().Trim() is not ("" or "—" or "-"))
             {
-                if (!row.Cell(5).TryGetValue<int>(out int hours) || hours <= 0)
+                if (!row.Cell(5).TryGetValue<int>(out int hours) || hours is <= 0 or > 8760)
                 {
-                    result.Errors.Add(new() { Row = rowNum, Field = "TTL", Reason = "Ожидается положительное число часов" });
+                    result.Errors.Add(new() { Row = rowNum, Field = "TTL", Reason = "Допустимо от 1 до 8760 часов" });
                     result.Rejected++;
                     continue;
                 }

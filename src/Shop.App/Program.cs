@@ -15,8 +15,10 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await db.Database.EnsureCreatedAsync();
+    await DayTwoSchema.Upgrade(db);
 }
 
+app.UseMiddleware<AccessMiddleware>();
 app.UseStaticFiles();
 app.MapControllers();
 app.Run();
