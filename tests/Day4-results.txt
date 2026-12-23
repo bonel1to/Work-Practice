@@ -1,0 +1,7 @@
+Sessions OK: two browsers on one IP, client denied
+Catalog OK: 30 accepted, rows 35, 36, 37 rejected
+Import OK, 5 denials logged
+HTTP 409 200 | Остаток 0
+
+
+Остаток восстановлен до 45

@@ -18,6 +18,12 @@ public static class DayTwoSchema
             purchase_id integer REFERENCES purchases(id), sku text REFERENCES "Products"("Sku"),
             qty integer NOT NULL CHECK(qty>0), price numeric(18,2) NOT NULL, discount integer NOT NULL,
             PRIMARY KEY(purchase_id,sku));
+        CREATE TABLE IF NOT EXISTS browser_sessions (
+            id bigserial PRIMARY KEY, owner_id uuid UNIQUE NOT NULL,
+            ip text NOT NULL, role_name text NOT NULL,
+            first_seen timestamptz NOT NULL DEFAULT now(),
+            last_seen timestamptz NOT NULL DEFAULT now());
+        CREATE INDEX IF NOT EXISTS session_activity ON browser_sessions(last_seen DESC);
         CREATE TABLE IF NOT EXISTS audit (
             id bigserial PRIMARY KEY, created timestamptz NOT NULL DEFAULT now(), ip text NOT NULL,
             action text NOT NULL, status integer NOT NULL, role_name text NOT NULL);

@@ -60,6 +60,15 @@ public class AccessMiddleware(RequestDelegate next, IConfiguration config)
                     ctx.Response.Cookies.Append("shop-session", session.ToString(),
                         new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Strict, Secure = ctx.Request.IsHttps });
                 }
+                // Один сеанс на cookie. В интерфейсе показываем только отдельный номер записи.
+                if (!Path.HasExtension(path.Value))
+                {
+                    await db.Database.ExecuteSqlInterpolatedAsync($"""
+                        INSERT INTO browser_sessions(owner_id,ip,role_name) VALUES ({session},{ip},{role})
+                        ON CONFLICT(owner_id) DO UPDATE SET ip=excluded.ip,
+                            role_name=excluded.role_name,last_seen=now()
+                        """);
+                }
                 ctx.Items["owner"] = session;
                 ctx.Items["admin"] = admin;
                 ctx.Items["ip"] = ip;
