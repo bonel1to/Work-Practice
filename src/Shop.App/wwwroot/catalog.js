@@ -11,3 +11,10 @@ function filter() {
     document.querySelector('#count').textContent = count ? count + ' поз.' : 'Ничего не найдено';
 }
 search.oninput = category.onchange = filter;
+
+document.getElementById('resetFilters').onclick=()=>{
+    search.value='';
+    category.value='';
+    filter();
+    search.focus();
+};

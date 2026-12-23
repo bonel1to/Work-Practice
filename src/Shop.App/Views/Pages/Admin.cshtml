@@ -1,6 +1,6 @@
 @{ ViewData["Title"] = "Управление"; }
 <h1>Управление магазином</h1>
-<div class="tools"><a href="#orders">Заказы</a><a href="#prices">Цены</a><a href="#access">IP-доступ</a><a href="#journal">Журнал</a></div>
+<div class="tools"><a href="#orders">Заказы</a><a href="#prices">Цены</a><a href="#access">IP-доступ</a><a href="#sessions">Сеансы</a><a href="#journal">Журнал</a></div>
 <h2>Оплаченные заказы · <strong id="revenue"></strong></h2>
 <div class="scroll" id="orders"></div>
 <h2 id="prices">Изменение цены</h2>
@@ -17,7 +17,10 @@
 <label>Часы <input name="hours" type="number" min="1" max="8760" value="24" required></label>
 <button>Сохранить IP</button></form>
 <div class="scroll" id="access"></div>
+<div class="tools"><h2 id="sessions">Сеансы за сутки</h2><button id="refreshSessions">Обновить</button></div>
+<p class="hint">Последние 200 сеансов браузера. IP и роль указаны на момент последнего разрешённого запроса</p>
+<div class="scroll" id="sessionList"></div>
 <h2>Активность за сутки</h2><div class="scroll" id="visits"></div>
 <h2 id="journal">Журнал запросов</h2>
-<form id="filter"><input name="ip" placeholder="Все IP"><input name="status" type="number" placeholder="Код ответа, например 403"><button>Показать</button></form>
+<form id="filter"><input name="ip" placeholder="Все IP"><input name="status" type="number" placeholder="Код ответа, например 403"><button>Показать</button><button type="button" id="denials">Только отказы 403</button></form>
 <div class="scroll" id="audit"></div>

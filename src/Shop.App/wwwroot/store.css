@@ -114,3 +114,39 @@ td {overflow-wrap:anywhere;min-width:80px}
 #notice.bad {background:#912d22}
 h2[id],.scroll {scroll-margin-top:140px}
 @media(max-width:650px){header{position:static}nav{gap:12px}.scroll table{min-width:590px}}
+
+/* Компактные карточки и таблицы для телефона */
+body {font-family:"Segoe UI",Arial,sans-serif;background:#f3f7f6}
+.page-header {justify-content:space-between}
+#count {background:#d9eee8;color:#115e54;border-radius:20px;padding:5px 14px;font-weight:600}
+.grid article:not([hidden]) {display:flex;flex-direction:column;box-shadow:0 3px 12px #163c3607}
+.grid article h2 {flex:1}
+.grid article small:first-child {color:#11685c;font-weight:600}
+.grid article:hover {border-color:#7bbeb0}
+button {transition:background .15s}
+button:disabled {cursor:not-allowed}
+:focus-visible {outline:3px solid #d87c14;outline-offset:3px}
+#resetFilters,#denials,#refreshSessions {background:white;color:#11685c;border-color:#a1c9bf}
+#sessions {scroll-margin-top:100px}
+.hint {color:#475569;font-size:.95rem;margin-bottom:12px}
+.scroll tbody tr:hover {background:#f3faf8}
+@media(max-width:720px){
+    main {padding:16px}
+    .topbar {padding:12px 16px}
+    nav {width:100%;gap:8px 16px}
+    nav a {padding:6px 0}
+    .tools, form {gap:10px}
+    form>input,form>select,form>button,.tools>input {width:100%;min-width:0}
+    .scroll:has(td[data-label]) {background:transparent;border:0}
+    .scroll:has(td[data-label]) table,.scroll table {min-width:0}
+    .scroll:has(td[data-label]) :is(table,tbody,tr) {display:block}
+    .scroll:has(td[data-label]) thead {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+    .scroll:has(td[data-label]) tr {background:white;border:1px solid #d8e6e2;border-radius:14px;padding:6px 14px;margin-bottom:10px}
+    td[data-label] {display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:right;padding:10px 0}
+    td[data-label]::before {content:attr(data-label);font-size:.85rem;color:#526575;text-align:left}
+    td[data-label]:last-child {border:0}
+    td[data-label] span {min-width:0}
+    td button {min-width:44px;min-height:44px}
+    #basket td:first-child span {font-weight:700}
+    #order {width:100%}
+}

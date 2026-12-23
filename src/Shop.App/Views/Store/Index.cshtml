@@ -14,6 +14,7 @@ else
             @foreach (var category in Model.Select(x => x.Category).Distinct())
             { <option>@category</option> }
         </select>
+        <button id="resetFilters" type="button">Сбросить</button>
     </div>
     <div class="grid">
     @foreach (var p in Model)
@@ -26,7 +27,7 @@ else
             @if (p.DiscountPercent > 0)
             { <del>@p.Price.ToString("0.00") ₽</del> <b>−@p.DiscountPercent%</b> }
             </p>
-            <small>В наличии @p.Stock шт. · @p.Weight г</small>
+            <small>@(p.Stock == 0 ? "Нет в наличии" : $"В наличии {p.Stock} шт.") · @p.Weight г</small>
         <button class="buy" data-sku="@p.Sku" disabled="@(p.Stock < 1)">В корзину</button>
         </article>
     }
