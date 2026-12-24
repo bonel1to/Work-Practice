@@ -1,0 +1,8 @@
+# Use with docker-compose.yml via Start-LAN.cmd on Docker Desktop.
+services:
+  nginx:
+    ports: !override
+      - "127.0.0.1:5140:8081"
+      - "127.0.0.1:15141:8082"
+    volumes:
+      - ./nginx/relay.inc:/etc/nginx/lan/relay.inc:ro
