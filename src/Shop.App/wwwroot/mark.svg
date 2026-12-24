@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 52" role="img" aria-label="лавка">
+  <title>лавка</title>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.15" y2="1">
+      <stop stop-color="#647fff"/><stop offset=".46" stop-color="#344ce3"/>
+      <stop offset="1" stop-color="#151d6e"/>
+    </linearGradient>
+    <path id="a" fill-rule="evenodd" d="M20 6Q28 6 31 11V7H41V45H31V41Q27 46 20 46C-4 46-4 6 20 6ZM21 16C9 16 9 36 21 36C34 36 34 16 21 16Z"/>
+    <g id="letters">
+      <path d="M1 45L14 12Q16 6 22 6Q28 6 30 12L43 45H31L22 19L13 45Z"/>
+      <use href="#a" x="40"/>
+      <path fill-rule="evenodd" d="M86 7H106C122 7 123 22 115 25C125 28 123 45 107 45H86ZM97 15V22H104C110 22 110 15 104 15ZM97 29V37H105C112 37 112 29 105 29Z"/>
+      <path d="M125 7H136V21H139L149 7H162L148 25L163 45H149L139 30H136V45H125Z"/>
+      <use href="#a" x="159"/>
+    </g>
+    <clipPath id="shine"><path d="M0 0H202V21C147 6 96 43 0 23Z"/></clipPath>
+  </defs>
+  <use href="#letters" fill="url(#glass)"/>
+  <use href="#letters" fill="#b9eaff" opacity=".23" clip-path="url(#shine)"/>
+</svg>

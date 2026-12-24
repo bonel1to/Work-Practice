@@ -4,12 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@ViewData["Title"] · Лавка 14</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/store.css">
 </head>
 <body>
+<div class="silk" aria-hidden="true"></div>
 <header><div class="topbar">
-    <a class="logo" href="/"><span class="mark">14</span>Лавка</a>
-    <nav><a href="/">Каталог</a><a href="/basket">Корзина и заказы</a>
+    <a class="logo" href="/"><img width="148" height="38" src="/mark.svg" alt="лавка"></a>
+    <nav aria-label="Основное меню"><a href="/">Каталог</a><a href="/basket">Корзина и заказы</a>
     @if (Context.Items["admin"] is true)
     {
         <a href="/import">Импорт Excel</a><a href="/admin">Управление</a>
@@ -17,5 +19,6 @@
 </div></header>
 <main>@RenderBody()</main>
 <script src="/shop.js"></script>
+<script src="/glass.js"></script>
 </body>
 </html>
